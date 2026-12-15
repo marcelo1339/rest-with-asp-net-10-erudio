@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using RestWithASPNET10Erudio.services;
 using RestWithASPNET10Erudio.numErrors;
+using RestWithASPNET10Erudio.utils;
 
 namespace RestWithASPNET10Erudio.Controllers
 {
@@ -11,7 +12,7 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("sum/{firstNumber}/{secondNumber}")]
         public IActionResult GetSum(string firstNumber, string secondNumber)
         {
-            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
+            if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
                 var sum = MathService.Sum(new string[] { firstNumber, secondNumber });
                 return Ok(sum);
@@ -23,7 +24,7 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("subtract/{firstNumber}/{secondNumber}")]
         public IActionResult GetSubtract(string firstNumber, string secondNumber)
         {
-            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
+            if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
                 var subtraction = MathService.Subtract(firstNumber, secondNumber);
                 return Ok(subtraction);
@@ -35,7 +36,7 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("multiply/{firstNumber}/{secondNumber}")]
         public IActionResult GetMultiply(string firstNumber, string secondNumber)
         {
-            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
+            if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
                 var multiplication = MathService.Multiply(firstNumber, secondNumber);
                 return Ok(multiplication);
@@ -47,7 +48,7 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("divide/{firstNumber}/{secondNumber}")]
         public IActionResult GetDivide(string firstNumber, string secondNumber)
         {
-            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
+            if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
                 var division = MathService.Divide(firstNumber, secondNumber);
                 return Ok(division);
@@ -59,7 +60,7 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("mean/{firstNumber}/{secondNumber}")]
         public IActionResult GetMean(string firstNumber, string secondNumber)
         {
-            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
+            if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
                 var mean = MathService.Mean(new string[] { firstNumber, secondNumber });
                 return Ok(mean);
@@ -71,7 +72,7 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("sqrt/{number}")]
         public IActionResult GetSqrt(string number)
         {
-            if (MathService.AreNumbers(new string[] { number }))
+            if (NumericUsefuls.AreNumbers(new string[] { number }))
             {
                 var sqrt = MathService.SquareRoot(number);
 
