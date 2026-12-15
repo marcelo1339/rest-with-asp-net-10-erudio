@@ -1,4 +1,5 @@
 using RestWithASPNET10Erudio.utils;
+using RestWithASPNET10Erudio.numErrors;
 
 namespace RestWithASPNET10Erudio.services;
 
@@ -26,6 +27,10 @@ public static class MathService
 
     public static decimal Divide(string firstNumber, string secondNumber)
     {
+        if (NumericUsefuls.ConvertToDecimal(secondNumber) == 0)
+        {
+            throw new DivideByZeroException(NumErrors.DivisionByZero);
+        }
         return NumericUsefuls.ConvertToDecimal(firstNumber) / NumericUsefuls.ConvertToDecimal(secondNumber);
     }
 

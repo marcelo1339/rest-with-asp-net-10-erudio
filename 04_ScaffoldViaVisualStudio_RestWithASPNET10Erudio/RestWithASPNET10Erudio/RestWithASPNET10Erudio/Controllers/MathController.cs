@@ -48,6 +48,12 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("divide/{firstNumber}/{secondNumber}")]
         public IActionResult GetDivide(string firstNumber, string secondNumber)
         {
+
+            if (NumericUsefuls.ConvertToDecimal(secondNumber) == 0)
+            {
+                return BadRequest(NumErrors.DivisionByZero);
+            }
+
             if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
                 var division = MathService.Divide(firstNumber, secondNumber);
