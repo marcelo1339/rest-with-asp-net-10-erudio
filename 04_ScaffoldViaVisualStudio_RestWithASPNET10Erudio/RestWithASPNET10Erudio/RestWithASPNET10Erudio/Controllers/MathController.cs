@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using RestWithASPNET10Erudio.services;
+using RestWithASPNET10Erudio.numErrors;
 
 namespace RestWithASPNET10Erudio.Controllers
 {
@@ -9,105 +11,74 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("sum/{firstNumber}/{secondNumber}")]
         public IActionResult GetSum(string firstNumber, string secondNumber)
         {
-            if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var sum = ConvertToDecimal(firstNumber) + ConvertToDecimal(secondNumber);
+                var sum = MathService.Sum(new string[] { firstNumber, secondNumber });
                 return Ok(sum);
             }
 
-            return BadRequest("Input should be numeric");
+            return BadRequest(NumErrors.InvalidInput);
         }
 
         [HttpGet("subtract/{firstNumber}/{secondNumber}")]
         public IActionResult GetSubtract(string firstNumber, string secondNumber)
         {
-            if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var subtraction = ConvertToDecimal(firstNumber) - ConvertToDecimal(secondNumber);
+                var subtraction = MathService.Subtract(firstNumber, secondNumber);
                 return Ok(subtraction);
             }
 
-            return BadRequest("Input should be numeric");
+            return BadRequest(NumErrors.InvalidInput);
         }
 
         [HttpGet("multiply/{firstNumber}/{secondNumber}")]
         public IActionResult GetMultiply(string firstNumber, string secondNumber)
         {
-            if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var multiplication = ConvertToDecimal(firstNumber) * ConvertToDecimal(secondNumber);
+                var multiplication = MathService.Multiply(firstNumber, secondNumber);
                 return Ok(multiplication);
             }
 
-            return BadRequest("Input should be numeric");
+            return BadRequest(NumErrors.InvalidInput);
         }
 
         [HttpGet("divide/{firstNumber}/{secondNumber}")]
         public IActionResult GetDivide(string firstNumber, string secondNumber)
         {
-            if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var division = ConvertToDecimal(firstNumber) / ConvertToDecimal(secondNumber);
+                var division = MathService.Divide(firstNumber, secondNumber);
                 return Ok(division);
             }
 
-            return BadRequest("Input should be numeric");
+            return BadRequest(NumErrors.InvalidInput);
         }
 
         [HttpGet("mean/{firstNumber}/{secondNumber}")]
         public IActionResult GetMean(string firstNumber, string secondNumber)
         {
-            if (IsNumeric(firstNumber) && IsNumeric(secondNumber))
+            if (MathService.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var mean = (ConvertToDecimal(firstNumber) + ConvertToDecimal(secondNumber)) / 2;
+                var mean = MathService.Mean(new string[] { firstNumber, secondNumber });
                 return Ok(mean);
             }
 
-            return BadRequest("Input should be numeric");
+            return BadRequest(NumErrors.InvalidInput);
         }
 
         [HttpGet("sqrt/{number}")]
         public IActionResult GetSqrt(string number)
         {
-            if (IsNumeric(number))
+            if (MathService.AreNumbers(new string[] { number }))
             {
-                var sqrt = Math.Sqrt((double)ConvertToDecimal(number));
+                var sqrt = MathService.SquareRoot(number);
 
                 return Ok(sqrt);
             }
 
-            return BadRequest("Input should be numeric");
+            return BadRequest(NumErrors.InvalidInput);
         }
-
-        private bool IsNumeric(string strNumber)
-        {
-            bool isNumber = double.TryParse(
-                strNumber,
-                System.Globalization.NumberStyles.Any,
-                System.Globalization.NumberFormatInfo.InvariantInfo,
-                out _
-            );
-
-            return isNumber;
-        }
-
-        private decimal ConvertToDecimal(string strNumber)
-        {
-            decimal decimalValue;
-            bool canBeConverted = decimal.TryParse(
-                strNumber,
-                System.Globalization.NumberStyles.Any,
-                System.Globalization.NumberFormatInfo.InvariantInfo,
-                out decimalValue
-            );
-
-            if (canBeConverted)
-            {
-               return decimalValue; 
-            }
-
-            return -1M;
-        }
-        
     }
 }
