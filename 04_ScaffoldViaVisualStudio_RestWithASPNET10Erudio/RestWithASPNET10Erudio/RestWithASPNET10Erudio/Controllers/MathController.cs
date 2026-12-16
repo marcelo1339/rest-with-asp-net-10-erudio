@@ -9,12 +9,20 @@ namespace RestWithASPNET10Erudio.Controllers
     [Route("[controller]")]
     public class MathController : ControllerBase
     {
+
+        private readonly MathService _service;
+
+        public MathController(MathService service)
+        {
+            _service = service;
+        }
+
         [HttpGet("sum/{firstNumber}/{secondNumber}")]
         public IActionResult GetSum(string firstNumber, string secondNumber)
         {
             if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var sum = MathService.Sum(new string[] { firstNumber, secondNumber });
+                var sum = _service.Sum(new string[] { firstNumber, secondNumber });
                 return Ok(sum);
             }
 
@@ -26,7 +34,7 @@ namespace RestWithASPNET10Erudio.Controllers
         {
             if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var subtraction = MathService.Subtract(firstNumber, secondNumber);
+                var subtraction = _service.Subtract(firstNumber, secondNumber);
                 return Ok(subtraction);
             }
 
@@ -38,7 +46,7 @@ namespace RestWithASPNET10Erudio.Controllers
         {
             if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var multiplication = MathService.Multiply(firstNumber, secondNumber);
+                var multiplication = _service.Multiply(firstNumber, secondNumber);
                 return Ok(multiplication);
             }
 
@@ -56,7 +64,7 @@ namespace RestWithASPNET10Erudio.Controllers
 
             if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var division = MathService.Divide(firstNumber, secondNumber);
+                var division = _service.Divide(firstNumber, secondNumber);
                 return Ok(division);
             }
 
@@ -68,7 +76,7 @@ namespace RestWithASPNET10Erudio.Controllers
         {
             if (NumericUsefuls.AreNumbers(new string[] { firstNumber, secondNumber }))
             {
-                var mean = MathService.Mean(new string[] { firstNumber, secondNumber });
+                var mean = _service.Mean(new string[] { firstNumber, secondNumber });
                 return Ok(mean);
             }
 
@@ -85,7 +93,7 @@ namespace RestWithASPNET10Erudio.Controllers
 
             if (NumericUsefuls.AreNumbers(new string[] { number }))
             {
-                var sqrt = MathService.SquareRoot(number);
+                var sqrt = _service.SquareRoot(number);
 
                 return Ok(sqrt);
             }
