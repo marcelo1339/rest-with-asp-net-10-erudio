@@ -78,6 +78,11 @@ namespace RestWithASPNET10Erudio.Controllers
         [HttpGet("sqrt/{number}")]
         public IActionResult GetSqrt(string number)
         {
+            if (NumericUsefuls.IsLessThanZero(number))
+            {
+                return BadRequest(NumErrors.NegativeNumber);
+            }
+
             if (NumericUsefuls.AreNumbers(new string[] { number }))
             {
                 var sqrt = MathService.SquareRoot(number);

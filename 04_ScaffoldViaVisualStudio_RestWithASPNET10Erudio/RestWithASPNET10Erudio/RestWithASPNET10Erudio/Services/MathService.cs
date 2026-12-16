@@ -42,6 +42,10 @@ public static class MathService
 
     public static decimal SquareRoot(string strNumber)
     {
+        if (NumericUsefuls.IsLessThanZero(strNumber))
+        {
+            throw new ArgumentException(NumErrors.NegativeNumber);
+        }
         return (decimal) Math.Sqrt((double) NumericUsefuls.ConvertToDecimal(strNumber));
     }
 }

@@ -43,4 +43,10 @@ public class NumericUsefuls
         }
         return true;
     }
+
+    public static bool IsLessThanZero(string strNumber)
+    {
+        decimal number = ConvertToDecimal(strNumber);
+        return number < 0;
+    }
 }
