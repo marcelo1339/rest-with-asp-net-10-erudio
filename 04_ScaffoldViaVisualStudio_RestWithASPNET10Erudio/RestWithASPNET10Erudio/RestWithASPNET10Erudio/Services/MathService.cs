@@ -1,7 +1,7 @@
 using RestWithASPNET10Erudio.utils;
 using RestWithASPNET10Erudio.numErrors;
 
-namespace RestWithASPNET10Erudio.services;
+namespace RestWithASPNET10Erudio.Services;
 
 public class MathService
 {
