@@ -4,7 +4,6 @@ using RestWithASPNET10Erudio.Services.Implementations;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton<MathService>();
 builder.Services.AddScoped<IPersonServices, PersonServicesImplementation>();  // Objeto fica com escopo de requisição
 
 // Add services to the container.
