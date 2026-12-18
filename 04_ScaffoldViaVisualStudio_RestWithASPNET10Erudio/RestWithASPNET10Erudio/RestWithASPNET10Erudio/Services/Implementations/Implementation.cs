@@ -1,40 +1,62 @@
 using RestWithASPNET10Erudio.Models;
-using RestWithASPNET10Erudio.utils;
+using RestWithASPNET10Erudio.Models.Context;
 
 namespace RestWithASPNET10Erudio.Services.Implementations;
 
 public class PersonServicesImplementation : IPersonServices
 {
-    public Person FindById(long id)
+    private MSSQLContext _context;
+
+    public PersonServicesImplementation(MSSQLContext context)
     {
-        return PersonUsefuls.MockPerson((int)id);
+        _context = context;
     }
 
     public List<Person> FindAll()
     {
-        List<Person> persons = new List<Person>();
-        for (int i = 0; i < 8; i++)
-        {
-            persons.Add(PersonUsefuls.MockPerson(i));
-        }
-    
-        return persons;
+        return _context.Persons.ToList();
+    }
+
+    public Person FindById(long id)
+    {
+        return _context.Persons.Find(id);
     }
 
     public Person Create(Person person)
     {
-        person.Id = new Random().Next(1, 1000);
+        _context.Persons.Add(person);
+        _context.SaveChanges();
+
         return person;
     }
 
     public Person Update(Person person)
     {
+        var foundPerson = FindById(person.Id);
+
+        if (foundPerson == null)
+        {
+            throw new KeyNotFoundException("Could not find person");
+        }
+
+        // Entrando na entidade, pegando os valores atuais e trocando para os novos
+        _context.Entry(foundPerson).CurrentValues.SetValues(person);
+        _context.SaveChanges();
+
         return person;
     }
 
     public void Delete(long id)
     {
-        // No implementation needed for mock
+        var foundPerson = FindById(id);
+
+        if (foundPerson == null)
+        {
+            throw new KeyNotFoundException("Could not find person to delete");
+        }
+
+        _context.Remove(foundPerson);
+        _context.SaveChanges();
     }
 
 
