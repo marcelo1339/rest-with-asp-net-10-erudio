@@ -1,9 +1,16 @@
+using RestWithASPNET10Erudio.Configurations;
+
 using RestWithASPNET10Erudio.Services;
 using RestWithASPNET10Erudio.Services.Implementations;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
+// DB Conf from appsettings.json
+builder.Services.AddDatabaseConfiguration(builder.Configuration);
+
+
+// Dependency injections
 builder.Services.AddScoped<IPersonServices, PersonServicesImplementation>();  // Objeto fica com escopo de requisição
 
 // Add services to the container.
