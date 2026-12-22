@@ -1,13 +1,13 @@
 using RestWithASPNET10Erudio.Models;
 using RestWithASPNET10Erudio.Models.Context;
 
-namespace RestWithASPNET10Erudio.Services.Implementations;
+namespace RestWithASPNET10Erudio.Repositories.Implementation;
 
-public class PersonServicesImplementation : IPersonServices
+public class PersonRepository: IPersonRepository
 {
     private MSSQLContext _context;
 
-    public PersonServicesImplementation(MSSQLContext context)
+    public PersonRepository(MSSQLContext context)
     {
         _context = context;
     }
@@ -58,6 +58,5 @@ public class PersonServicesImplementation : IPersonServices
         _context.Remove(foundPerson);
         _context.SaveChanges();
     }
-
 
 }
