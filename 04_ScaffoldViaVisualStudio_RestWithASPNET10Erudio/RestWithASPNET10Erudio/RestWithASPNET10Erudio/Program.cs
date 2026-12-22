@@ -9,6 +9,8 @@ builder.Services.AddControllers();
 // DB Conf from appsettings.json
 builder.Services.AddDatabaseConfiguration(builder.Configuration);
 
+// Serilog
+builder.AddSerilogLogging();
 
 // Dependency injections
 builder.Services.AddScoped<IPersonServices, PersonServicesImplementation>();  // Objeto fica com escopo de requisição
