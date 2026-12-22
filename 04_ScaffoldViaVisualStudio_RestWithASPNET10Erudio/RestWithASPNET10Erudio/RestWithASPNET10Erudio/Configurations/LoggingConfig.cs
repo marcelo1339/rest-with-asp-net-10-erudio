@@ -14,7 +14,7 @@ public static class LoggingConfig
             // Habilita a adição de informações adicionais usando o contexto de execução
             .Enrich.FromLogContext()
             // Todos os logs irão para o console da aplicação
-            .WriteTo.Console()
+            // .WriteTo.Console()
             // Também será possível ver os logs ao depurar
             .WriteTo.Debug()
             // Cria o logger com todas as configurações definidas acima
