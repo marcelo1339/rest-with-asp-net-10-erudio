@@ -14,6 +14,7 @@ builder.Services.AddDatabaseConfiguration(builder.Configuration);
 builder.AddSerilogLogging();
 
 // Dependency injections
+builder.Services.AddEvolveConfiguration(builder.Configuration, builder.Environment);
 builder.Services.AddScoped<IPersonServices, PersonServicesImplementation>();  // Objeto fica com escopo de requisição
 builder.Services.AddScoped<IPersonRepository, PersonRepository>();
 
