@@ -17,6 +17,8 @@ builder.AddSerilogLogging();
 builder.Services.AddEvolveConfiguration(builder.Configuration, builder.Environment);
 builder.Services.AddScoped<IPersonServices, PersonServicesImplementation>();  // Objeto fica com escopo de requisição
 builder.Services.AddScoped<IPersonRepository, PersonRepository>();
+builder.Services.AddScoped<IBookServices, BookServices>();
+builder.Services.AddScoped<IBookRepository, BookRepository>();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

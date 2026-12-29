@@ -1,0 +1,5 @@
+ALTER TABLE [dbo].[books] 
+ALTER COLUMN [title] VARCHAR(MAX) NOT NULL;
+
+ALTER TABLE [dbo].[books] 
+ALTER COLUMN [author] VARCHAR(MAX) NOT NULL;
