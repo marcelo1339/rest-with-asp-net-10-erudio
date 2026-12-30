@@ -5,9 +5,9 @@ namespace RestWithASPNET10Erudio.Services.Implementations;
 
 public class BookServices : IBookServices
 {
-    private IBookRepository _bookRepository;
+    private IRepository<Book> _bookRepository;
 
-    public BookServices(IBookRepository bookRepository)
+    public BookServices(IRepository<Book> bookRepository)
     {
         _bookRepository = bookRepository;
     }
@@ -29,7 +29,7 @@ public class BookServices : IBookServices
 
     public List<Book> ListAll()
     {
-        return _bookRepository.GetAll();
+        return _bookRepository.FindAll();
     }
 
     public Book Update(Book book)
