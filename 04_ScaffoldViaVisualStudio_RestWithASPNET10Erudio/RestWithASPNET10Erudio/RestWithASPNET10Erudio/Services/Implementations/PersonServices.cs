@@ -5,9 +5,9 @@ namespace RestWithASPNET10Erudio.Services.Implementations;
 
 public class PersonServicesImplementation : IPersonServices
 {
-    private IPersonRepository _personRepository;
+    private IRepository<Person> _personRepository;
 
-    public PersonServicesImplementation(IPersonRepository repository)
+    public PersonServicesImplementation(IRepository<Person> repository)
     {
         _personRepository = repository;
     }

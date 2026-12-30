@@ -18,7 +18,6 @@ builder.Services.AddEvolveConfiguration(builder.Configuration, builder.Environme
 builder.Services.AddScoped<IPersonServices, PersonServicesImplementation>();  // Objeto fica com escopo de requisição
 builder.Services.AddScoped<IBookServices, BookServices>();
 
-builder.Services.AddScoped<IPersonRepository, PersonRepository>();
 builder.Services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
 
 // Add services to the container.

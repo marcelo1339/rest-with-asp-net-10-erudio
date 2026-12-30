@@ -1,18 +1,14 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using RestWithASPNET10Erudio.Models.Base;
 
 namespace RestWithASPNET10Erudio.Models;
 
 
 // Anottation que define como tabela. O nome precisa ser igual ao da tabela física
 [Table("person")]
-public class Person
-{
-    [Key]  // Identifica o campo como chave primária
-    [Column("id")]  // Nome igual ao do campo na tabela
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]  // Identifica o campo como incremental
-    public long Id { get; set; }
-    
+public class Person : BaseEntity
+{  
     [Required]  // Campo é obrigatório
     [Column("first_name", TypeName = "varchar(80)")]  // Nome pode variar
     [MaxLength(80)]
