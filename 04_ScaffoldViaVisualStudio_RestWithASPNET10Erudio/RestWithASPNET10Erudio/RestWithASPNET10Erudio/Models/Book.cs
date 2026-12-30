@@ -1,16 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using RestWithASPNET10Erudio.Models.Base;
 
 namespace RestWithASPNET10Erudio.Models;
 
 [Table("books")]
-public class Book
+public class Book : BaseEntity
 {
-    [Key]
-    [Column("id")]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public long Id { get; set; }
-
     [Required]
     [Column("title", TypeName = "VARCHAR(MAX)")]
     public string Title { get; set; }
