@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using RestWithASPNET10Erudio.Data.DTO;
 using RestWithASPNET10Erudio.Models;
 using RestWithASPNET10Erudio.Services;
 
@@ -39,7 +40,7 @@ namespace RestWithASPNET10Erudio.Controllers
         }
 
         [HttpPost]
-        public IActionResult CreatePerson([FromBody] Person person)
+        public IActionResult CreatePerson([FromBody] PersonDTO person)
         {
             const string errCreatFirstName = "Failed to create person with info (firstname={FirstName})";
             
@@ -62,7 +63,7 @@ namespace RestWithASPNET10Erudio.Controllers
         }
 
         [HttpPut]
-        public IActionResult UpdatePerson([FromBody] Person person)
+        public IActionResult UpdatePerson([FromBody] PersonDTO person)
         {
            
            const string errMsgFailedUptId = "Failed to update person with id={Id}";

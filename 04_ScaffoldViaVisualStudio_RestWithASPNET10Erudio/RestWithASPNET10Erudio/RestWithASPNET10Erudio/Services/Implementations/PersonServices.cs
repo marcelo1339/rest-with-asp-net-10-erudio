@@ -1,3 +1,5 @@
+using RestWithASPNET10Erudio.Data.Converter.Implementation;
+using RestWithASPNET10Erudio.Data.DTO;
 using RestWithASPNET10Erudio.Models;
 using RestWithASPNET10Erudio.Repositories;
 
@@ -6,30 +8,36 @@ namespace RestWithASPNET10Erudio.Services.Implementations;
 public class PersonServicesImplementation : IPersonServices
 {
     private IRepository<Person> _personRepository;
+    private readonly PersonConverter _converter;
 
     public PersonServicesImplementation(IRepository<Person> repository)
     {
         _personRepository = repository;
+        _converter = new PersonConverter();
     }
 
-    public List<Person> FindAll()
+    public List<PersonDTO> FindAll()
     {
-        return _personRepository.FindAll();
+        return _converter.ParseList(_personRepository.FindAll());
     }
 
-    public Person FindById(long id)
+    public PersonDTO FindById(long id)
     {
-        return _personRepository.FindById(id);
+        return _converter.Parse(_personRepository.FindById(id));
     }
 
-    public Person Create(Person person)
+    public PersonDTO Create(PersonDTO person)
     {
-        return _personRepository.Create(person);
+        var convertedPerson = _converter.Parse(person);
+        convertedPerson = _personRepository.Create(convertedPerson);
+        return _converter.Parse(convertedPerson);
     }
 
-    public Person Update(Person person)
+    public PersonDTO Update(PersonDTO person)
     {
-        return _personRepository.Update(person);
+        var convertedPerson = _converter.Parse(person);
+        convertedPerson = _personRepository.Update(convertedPerson);
+        return _converter.Parse(convertedPerson);
     }
 
     public void Delete(long id)
