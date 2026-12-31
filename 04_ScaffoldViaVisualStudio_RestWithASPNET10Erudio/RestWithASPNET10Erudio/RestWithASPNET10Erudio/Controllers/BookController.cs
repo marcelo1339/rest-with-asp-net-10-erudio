@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using RestWithASPNET10Erudio.Models;
+using RestWithASPNET10Erudio.Data.DTO;
 using RestWithASPNET10Erudio.Services;
 
 namespace RestWithASPNET10Erudio.Controllers;
@@ -26,7 +26,7 @@ public class BookController: ControllerBase
     }
 
     [HttpPost]
-    public IActionResult Create([FromBody] Book book)
+    public IActionResult Create([FromBody] BookDTO book)
     {
                 
         if (string.IsNullOrEmpty(book.Title))
@@ -55,7 +55,7 @@ public class BookController: ControllerBase
     }
 
     [HttpPut]
-    public IActionResult Update([FromBody] Book book)
+    public IActionResult Update([FromBody] BookDTO book)
     {
                         
         if (string.IsNullOrEmpty(book.Title))

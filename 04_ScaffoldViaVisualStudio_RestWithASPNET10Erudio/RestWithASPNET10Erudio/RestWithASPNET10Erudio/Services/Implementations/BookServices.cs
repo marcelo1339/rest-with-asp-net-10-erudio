@@ -1,5 +1,7 @@
 using RestWithASPNET10Erudio.Models;
 using RestWithASPNET10Erudio.Repositories;
+using RestWithASPNET10Erudio.Data.DTO;
+using Mapster;
 
 namespace RestWithASPNET10Erudio.Services.Implementations;
 
@@ -12,9 +14,12 @@ public class BookServices : IBookServices
         _bookRepository = bookRepository;
     }
 
-    public Book Create(Book book)
+    public BookDTO Create(BookDTO book)
     {
-        return _bookRepository.Create(book);
+        var convertedBook = book.Adapt<Book>();
+        convertedBook =_bookRepository.Create(convertedBook);
+    
+        return convertedBook.Adapt<BookDTO>();
     }
 
     public void Delete(long id)
@@ -22,18 +27,21 @@ public class BookServices : IBookServices
         _bookRepository.Delete(id);
     }
 
-    public Book FindOne(long id)
+    public BookDTO FindOne(long id)
     {
-        return _bookRepository.FindById(id);
+        return _bookRepository.FindById(id).Adapt<BookDTO>();
     }
 
-    public List<Book> ListAll()
+    public List<BookDTO> ListAll()
     {
-        return _bookRepository.FindAll();
+        return _bookRepository.FindAll().Adapt<List<BookDTO>>();
     }
 
-    public Book Update(Book book)
+    public BookDTO Update(BookDTO book)
     {
-        return _bookRepository.Update(book);
+        var convertedBook = book.Adapt<Book>();
+        convertedBook =_bookRepository.Update(convertedBook);
+    
+        return convertedBook.Adapt<BookDTO>();
     }
 }

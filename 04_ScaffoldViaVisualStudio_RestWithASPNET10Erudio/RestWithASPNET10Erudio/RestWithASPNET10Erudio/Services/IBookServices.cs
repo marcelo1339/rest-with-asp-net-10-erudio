@@ -1,3 +1,4 @@
+using RestWithASPNET10Erudio.Data.DTO;
 using RestWithASPNET10Erudio.Models;
 
 namespace RestWithASPNET10Erudio.Services;
@@ -5,12 +6,12 @@ namespace RestWithASPNET10Erudio.Services;
 public interface IBookServices
 {
 
-    Book Create(Book book);
-    List<Book> ListAll();
+    BookDTO Create(BookDTO book);
+    List<BookDTO> ListAll();
 
-    Book FindOne(long id);
+    BookDTO FindOne(long id);
 
-    Book Update(Book book);
+    BookDTO Update(BookDTO book);
 
     void Delete(long id);
 }
